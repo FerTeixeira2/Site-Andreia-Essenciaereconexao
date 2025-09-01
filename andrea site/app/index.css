@@ -1,0 +1,141 @@
+      /* Adicionando todas as cores e animações customizadas da marca */
+        :root {
+            --background: oklch(1 0 0);
+            --foreground: oklch(0.145 0.02 264);
+            --card: oklch(0.95 0.02 320);
+            --card-foreground: oklch(0.145 0.02 264);
+            --primary: oklch(0.55 0.12 310);
+            --primary-foreground: oklch(1 0 0);
+            --secondary: oklch(0.85 0.05 300);
+            --secondary-foreground: oklch(0.145 0.02 264);
+            --muted: oklch(0.95 0.02 320);
+            --muted-foreground: oklch(0.4 0.01 240);
+            --border: oklch(0.85 0.05 300);
+            --ring: oklch(0.55 0.12 310);
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .bg-primary { background-color: var(--primary); }
+        .text-primary { color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-card { background-color: var(--card); }
+        .text-muted-foreground { color: var(--muted-foreground); }
+        .border-border { border-color: var(--border); }
+
+        /* Animações customizadas */
+        @keyframes gradient-x {
+            0%, 100% { background-position: left center; }
+            50% { background-position: right center; }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-custom {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .animate-gradient-x {
+            background: linear-gradient(-45deg, var(--primary), var(--secondary), var(--primary));
+            background-size: 200% 200%;
+            animation: gradient-x 15s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .animate-fade-in { animation: fade-in 1s ease-out; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-pulse-custom { animation: pulse-custom 2s ease-in-out infinite; }
+
+        .glass-effect {
+            backdrop-filter: blur(16px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--foreground);
+            border: 2px solid var(--border);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--card);
+            transform: scale(1.05);
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--card), rgba(255, 255, 255, 0.8));
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .floating-bg {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .star-filled {
+            color: var(--primary);
+            fill: var(--primary);
+        }
